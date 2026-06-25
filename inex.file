@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dino Game</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    background:#87CEEB;
+    overflow:hidden;
+}
+
+h1{
+    color:white;
+}
+
+.game{
+    width:100%;
+    height:300px;
+    background:#c2f0c2;
+    position:relative;
+    overflow:hidden;
+    border-top:5px solid green;
+    border-bottom:5px solid green;
+}
+
+#dino{
+    width:50px;
+    height:50px;
+    background:brown;
+    position:absolute;
+    bottom:0;
+    left:50px;
+    border-radius:10px;
+}
+
+#cactus{
+    width:30px;
+    height:50px;
+    background:green;
+    position:absolute;
+    bottom:0;
+    right:-30px;
+}
+
+.jump{
+    animation: jump 0.5s;
+}
+
+@keyframes jump{
+    0%{bottom:0;}
+    50%{bottom:120px;}
+    100%{bottom:0;}
+}
+
+.move{
+    animation: move 2s infinite linear;
+}
+
+@keyframes move{
+    0%{right:-30px;}
+    100%{right:100%;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🦖 Dino Jump Game</h1>
+<p>Click or Press Space to Jump</p>
+
+<div class="game" onclick="jump()">
+    <div id="dino"></div>
+    <div id="cactus" class="move"></div>
+</div>
+
+<p id="result"></p>
+
+<script>
+
+let gameOver = false;
+
+function jump(){
+    if(gameOver) return;
+
+    let dino = document.getElementById("dino");
+
+    if(dino.classList != "jump"){
+        dino.classList.add("jump");
+
+        setTimeout(function(){
+            dino.classList.remove("jump");
+        },500);
+    }
+}
+
+let checkDead = setInterval(function(){
+
+    let dino = document.getElementById("dino");
+    let cactus = document.getElementById("cactus");
+    let result = document.getElementById("result");
+
+    let dinoBottom = parseInt(window.getComputedStyle(dino).getPropertyValue("bottom"));
+    let cactusLeft = parseInt(window.getComputedStyle(cactus).getPropertyValue("right"));
+
+    if(cactusLeft > 420 && cactusLeft < 480 && dinoBottom < 40){
+        result.innerHTML = "💥 Game Over!";
+        gameOver = true;
+        cactus.classList.remove("move");
+    }
+
+},50);
+
+document.body.onkeydown = function(e){
+    if(e.code === "Space"){
+        jump();
+    }
+}
+
+</script>
+
+</body>
+</html>
